@@ -1,1 +1,1048 @@
 
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il Calendario dell'Avvento – Calia Limited Edition</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --paper: #f0dfb8;
+  --paper-light: #f8edcf;
+  --red: #984b3c;
+  --green: #526449;
+  --brown: #674b37;
+  --gold: #b28a4c;
+  --muted: #9b8060;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 20%, #f9edcf, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, #dfc997, transparent 50%),
+    var(--paper);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  z-index: 10;
+  background-image: repeating-linear-gradient(
+    0deg, transparent, transparent 4px, #806746 5px
+  );
+}
+
+button, input { font: inherit; }
+
+button { cursor: pointer; }
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+#app {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.page {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 28px 20px 55px;
+  animation: appear .45s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.decoration {
+  position: fixed;
+  color: var(--red);
+  opacity: .55;
+  font-family: Georgia, serif;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.decoration.one { top: 8%; left: 5%; font-size: 32px; }
+.decoration.two { top: 17%; right: 6%; font-size: 28px; color: var(--green); }
+.decoration.three { bottom: 10%; left: 7%; font-size: 35px; color: var(--green); }
+.decoration.four { bottom: 12%; right: 6%; font-size: 30px; }
+
+.content { position: relative; z-index: 1; }
+
+.brand {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 65px);
+  line-height: 1.05;
+  text-align: center;
+  margin: 12px 0;
+}
+
+h2 {
+  font-size: clamp(27px, 6vw, 38px);
+  text-align: center;
+  margin: 10px 0 15px;
+}
+
+h3 { font-size: 22px; }
+
+.subtitle {
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--red);
+}
+
+.small-label {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.divider {
+  width: 90px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto;
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid var(--red);
+  background: var(--red);
+  color: var(--paper-light);
+  padding: 14px 22px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .2s;
+}
+
+.btn:hover { background: #793b30; transform: translateY(-2px); }
+
+.btn.secondary {
+  background: transparent;
+  color: var(--red);
+}
+
+.btn.secondary:hover {
+  background: rgba(152,75,60,.09);
+}
+
+.center { text-align: center; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.topbar button {
+  background: transparent;
+  border: 1px solid rgba(103,75,55,.35);
+  color: var(--brown);
+  padding: 9px 12px;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+
+.topbar button:hover { background: rgba(255,255,255,.25); }
+
+.paper {
+  background: rgba(249,239,214,.68);
+  border: 1px solid rgba(153,116,68,.48);
+  padding: 25px 20px;
+  position: relative;
+  box-shadow: 2px 4px 12px rgba(90,65,35,.07);
+}
+
+.paper::before {
+  content: "✦";
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.paper::after {
+  content: "✦";
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.cover {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.cover-inner {
+  width: 100%;
+  max-width: 650px;
+  position: relative;
+  z-index: 1;
+}
+
+.couple {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 12px;
+  margin: 0 auto 25px;
+}
+
+.person {
+  width: 105px;
+  height: 125px;
+  position: relative;
+}
+
+.person .head {
+  width: 62px;
+  height: 68px;
+  border-radius: 48% 48% 45% 45%;
+  background: #d99f76;
+  border: 2px solid var(--brown);
+  position: absolute;
+  top: 5px;
+  left: 21px;
+  z-index: 2;
+}
+
+.person .hair {
+  width: 70px;
+  height: 52px;
+  border-radius: 55% 55% 20% 20%;
+  position: absolute;
+  top: 0;
+  left: 17px;
+  background: #493328;
+  border: 2px solid var(--brown);
+  z-index: 3;
+}
+
+.person .body {
+  position: absolute;
+  width: 90px;
+  height: 60px;
+  left: 7px;
+  bottom: 0;
+  border-radius: 50% 50% 10% 10%;
+  background: var(--red);
+  border: 2px solid var(--brown);
+}
+
+.person.second .hair { background: #a76e3f; }
+.person.second .body { background: var(--green); }
+
+.person .face {
+  position: absolute;
+  top: 31px;
+  left: 36px;
+  z-index: 4;
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+
+.person .scarf {
+  position: absolute;
+  z-index: 5;
+  top: 67px;
+  left: 30px;
+  width: 48px;
+  height: 9px;
+  background: var(--gold);
+  transform: rotate(-8deg);
+  border: 1px solid var(--brown);
+}
+
+.cover-note {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  color: var(--green);
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+.cover h1 { margin-top: 10px; }
+
+.cover-sub {
+  opacity: 0;
+  animation: subtitleIn 1s ease 1.1s forwards;
+}
+
+@keyframes subtitleIn {
+  to { opacity: 1; }
+}
+
+.intro-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 25px;
+}
+
+.day {
+  min-height: 110px;
+  border: 1px solid rgba(103,75,55,.45);
+  background: rgba(248,237,207,.7);
+  color: var(--brown);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 4px;
+  position: relative;
+  transition: .2s;
+}
+
+.day:not(:disabled):hover {
+  transform: translateY(-3px) rotate(-1deg);
+  background: #f9edcf;
+  box-shadow: 2px 4px 9px rgba(90,65,35,.12);
+}
+
+.day.locked {
+  opacity: .58;
+  background: rgba(190,171,133,.25);
+  cursor: not-allowed;
+}
+
+.day.special { border: 2px solid var(--red); }
+
+.day .number {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 29px;
+}
+
+.day .type {
+  font-size: 8px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.day .status { font-size: 13px; }
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.legend span { display: flex; align-items: center; gap: 5px; }
+
+.instructions {
+  line-height: 1.7;
+  font-size: 14px;
+  text-align: center;
+}
+
+.puzzle-box {
+  margin: 22px 0;
+  padding: 22px;
+  border: 1px dashed var(--gold);
+  background: rgba(248,237,207,.65);
+  text-align: center;
+}
+
+.puzzle-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.answer-input {
+  width: 100%;
+  max-width: 340px;
+  padding: 14px;
+  border: 1px solid var(--gold);
+  background: #fff8e6;
+  color: var(--brown);
+  text-align: center;
+  margin: 12px auto;
+  display: block;
+}
+
+.feedback {
+  margin: 18px 0;
+  padding: 18px;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  animation: appear .3s ease;
+}
+
+.feedback.wrong {
+  background: #f0d8c8;
+  color: #8d4035;
+}
+
+.feedback.correct {
+  background: #dfe6d5;
+  color: #45583d;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.ticket {
+  min-height: 115px;
+  background: #f8edcf;
+  color: var(--red);
+  border: 2px dashed var(--red);
+  padding: 12px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+  transition: .2s;
+}
+
+.ticket:hover:not(:disabled) {
+  transform: rotate(-2deg) scale(1.03);
+  background: #fff5dc;
+}
+
+.ticket:disabled { opacity: .5; }
+
+.prize {
+  background: #e3e7d8;
+  border: 1px solid var(--green);
+  padding: 25px;
+  text-align: center;
+  margin-top: 20px;
+  animation: appear .5s ease;
+}
+
+.prize h3 { color: var(--green); }
+
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.footer-nav button {
+  background: transparent;
+  border: none;
+  color: var(--red);
+  font-size: 12px;
+  padding: 10px 0;
+}
+
+.footer-nav button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+  .calendar-grid { gap: 7px; }
+  .day { min-height: 91px; }
+  .day .number { font-size: 25px; }
+  .day .type { font-size: 7px; }
+  .paper { padding: 23px 15px; }
+  .topbar button { padding: 8px; }
+}
+</style>
+</head>
+
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================
+   CALIA LIMITED EDITION
+   Prima versione dimostrativa
+   ========================================= */
+
+// Per provare tutte le caselle senza aspettare,
+// sostituisci null con un numero da 1 a 24.
+// Quando il sito sarà pronto, rimettilo a null.
+const TEST_DAY = null;
+
+// Risposta temporanea per tutti gli enigmi dimostrativi.
+// La sostituiremo con le soluzioni vere.
+const DEMO_ANSWER = "CALIA";
+
+const LOTTERY_DAYS = [6, 12, 13, 19, 20];
+
+const PRIZES = [
+  "Un puzzle da fare insieme",
+  "Un quadro paint-by-numbers da colorare in due",
+  "Una fortezza di coperte, film e popcorn",
+  "Un pomeriggio creativo con il DAS",
+  "Una serata spa e massaggi"
+];
+
+const TYPES = {
+  1: "Murdoku",
+  2: "Professor Layton",
+  0: "Cariotipo"
+};
+
+const ICONS = {
+  "Murdoku": "🔎",
+  "Professor Layton": "🧩",
+  "Cariotipo": "🧬"
+};
+
+const TITLES = {
+  "Murdoku": "Il caso del giorno",
+  "Professor Layton": "La sfida dell'enigmista",
+  "Cariotipo": "Il laboratorio dei cromosomi"
+};
+
+const STORAGE_KEY = "calia_avvento_2026";
+
+let saved = {};
+try {
+  saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+} catch(e) {
+  saved = {};
+}
+
+if (!saved.solved) saved.solved = [];
+if (!saved.draws) saved.draws = {};
+if (!saved.usedPrizes) saved.usedPrizes = [];
+
+let currentScreen = "cover";
+let currentDay = 1;
+let feedback = "";
+let feedbackType = "";
+let selectedPrize = null;
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+}
+
+function italianDate() {
+  if (TEST_DAY !== null) return TEST_DAY;
+
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Rome",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+  }).formatToParts(new Date());
+
+  const p = {};
+  parts.forEach(x => p[x.type] = x.value);
+
+  if (Number(p.year) < 2026) return 0;
+  if (Number(p.year) > 2026) return 24;
+  if (Number(p.month) < 12) return 0;
+  if (Number(p.month) > 12) return 24;
+
+  return Math.min(24, Number(p.day));
+}
+
+function unlockedDay(day) {
+  return day <= italianDate();
+}
+
+function typeFor(day) {
+  return TYPES[day % 3];
+}
+
+function isSpecial(day) {
+  return LOTTERY_DAYS.includes(day);
+}
+
+function isSolved(day) {
+  return saved.solved.includes(day);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#039;"
+  }[c]));
+}
+
+function decorations() {
+  return `
+    <span class="decoration one">✳</span>
+    <span class="decoration two">❧</span>
+    <span class="decoration three">✦</span>
+    <span class="decoration four">✧</span>
+  `;
+}
+
+function navBar() {
+  return `
+    <div class="topbar">
+      <button onclick="goHome()">← COPERTINA</button>
+      <button onclick="goCalendar()">⌂ CALENDARIO</button>
+      <span class="small-label">CALIA LIMITED EDITION</span>
+    </div>
+  `;
+}
+
+function footerNav(day) {
+  const previous = day > 1 && unlockedDay(day - 1);
+  const next = day < 24 && unlockedDay(day + 1);
+
+  return `
+    <div class="footer-nav">
+      <button ${previous ? "" : "disabled"}
+        onclick="openDay(${day - 1})">← Giorno precedente</button>
+      <button ${next ? "" : "disabled"}
+        onclick="openDay(${day + 1})">Giorno successivo →</button>
+    </div>
+  `;
+}
+
+function goHome() {
+  currentScreen = "cover";
+  render();
+}
+
+function goIntro() {
+  currentScreen = "intro";
+  render();
+}
+
+function goCalendar() {
+  currentScreen = "calendar";
+  render();
+}
+
+function openDay(day) {
+  if (day < 1 || day > 24) return;
+
+  if (!unlockedDay(day)) {
+    currentScreen = "calendar";
+    render();
+    return;
+  }
+
+  currentDay = day;
+  feedback = "";
+  feedbackType = "";
+  currentScreen = "puzzle";
+  render();
+}
+
+function renderCover() {
+  return `
+  <div class="cover">
+    <div class="cover-inner">
+      <div class="brand">UNA PICCOLA AVVENTURA NATALIZIA</div>
+
+      <div class="couple" aria-label="Illustrazione provvisoria di una coppia">
+        <div class="person">
+          <div class="hair"></div>
+          <div class="head"></div>
+          <div class="face">• •</div>
+          <div class="scarf"></div>
+          <div class="body"></div>
+        </div>
+        <div class="person second">
+          <div class="hair"></div>
+          <div class="head"></div>
+          <div class="face">• •</div>
+          <div class="scarf"></div>
+          <div class="body"></div>
+        </div>
+      </div>
+
+      <div class="small-label">DICEMBRE 2026</div>
+      <h1>Il Calendario<br>dell'Avvento</h1>
+      <div class="divider"></div>
+      <div class="subtitle cover-sub">
+        Calia Limited Edition
+        <br>
+        <span style="font-size:16px">Enigmi e lotterie</span>
+      </div>
+      <p class="cover-note">Un dicembre tutto da conquistare.</p>
+      <button class="btn" onclick="goIntro()">ENTRA NEL NOSTRO NATALE</button>
+    </div>
+  </div>`;
+}
+
+function renderIntro() {
+  return `
+  <div class="page content">
+    ${navBar()}
+    <div class="paper">
+      <div class="small-label">UNA LETTERA PER ROSA</div>
+      <h2>Benvenuta, detective.</h2>
+      <div class="divider"></div>
+      <div class="intro-text">
+        Cara Rosa,<br><br>
+        quest'anno il Natale non si aspetta soltanto:
+        si conquista.<br><br>
+        Dal primo al ventiquattro dicembre ti aspetta
+        un nuovo mistero ogni giorno.
+        Dovrai osservare, ragionare, dedurre e mettere
+        alla prova il tuo ingegno.<br><br>
+        Ma attenzione: alcuni giorni nascondono
+        qualcosa di speciale.
+        Nei weekend selezionati, dopo aver superato
+        la prova, potrai partecipare a una piccola
+        lotteria e scoprire una sorpresa per noi due.<br><br>
+        Niente scorciatoie. Niente anticipazioni.
+        Solo enigmi, Natale e un pizzico di fortuna.
+      </div>
+      <div class="divider"></div>
+      <p class="subtitle">Che l'avventura abbia inizio.</p>
+      <div class="center">
+        <button class="btn" onclick="goCalendar()">APRI IL CALENDARIO</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCalendar() {
+  const today = italianDate();
+
+  let days = "";
+
+  for (let d = 1; d <= 24; d++) {
+    const unlocked = unlockedDay(d);
+    const solved = isSolved(d);
+    const type = typeFor(d);
+    const special = isSpecial(d);
+
+    const status = !unlocked ? "🔒" : solved ? "✓" : "✦";
+
+    days += `
+      <button
+        class="day ${!unlocked ? "locked" : ""} ${special ? "special" : ""}"
+        ${!unlocked ? "disabled" : `onclick="openDay(${d})"`}
+        aria-label="Giorno ${d}${!unlocked ? ", bloccato" : ""}">
+        <span class="status">${status}</span>
+        <span class="number">${d}</span>
+        <span class="type">${type}</span>
+        ${special ? '<span style="font-size:9px;color:var(--red)">★ LOTTERIA</span>' : ""}
+      </button>`;
+  }
+
+  return `
+  <div class="page content">
+    ${navBar()}
+    <div class="brand">DICEMBRE 2026 · CALIA LIMITED EDITION</div>
+    <h2>Il calendario dell'Avvento</h2>
+    <p class="subtitle">Ventiquattro giorni, ventiquattro misteri.</p>
+
+    <div class="paper">
+      <p class="instructions">
+        Ogni giorno nasconde una prova.
+        Apri soltanto la casella del giorno corrente
+        e dimostra di meritare la sorpresa.
+        Nei weekend speciali ti aspetta anche una lotteria!
+      </p>
+    </div>
+
+    <div class="calendar-grid">${days}</div>
+
+    <div class="legend">
+      <span>✦ Disponibile</span>
+      <span>✓ Risolto</span>
+      <span>🔒 Non ancora disponibile</span>
+      <span>★ Weekend con lotteria</span>
+    </div>
+
+    <p class="note">
+      Oggi è il giorno ${today} di dicembre.
+      Le caselle future si apriranno automaticamente
+      con il passare dei giorni.
+    </p>
+  </div>`;
+}
+
+function renderPuzzle() {
+  const type = typeFor(currentDay);
+  const solved = isSolved(currentDay);
+  const special = isSpecial(currentDay);
+
+  let puzzleDescription = "";
+
+  if (type === "Murdoku") {
+    puzzleDescription = `
+      <div class="puzzle-icon">🔎</div>
+      <h3>Un nuovo caso ti aspetta</h3>
+      <p>Esamina la scena, raccogli gli indizi e ricostruisci
+      la soluzione. Solo una risposta sarà corretta.</p>
+      <p class="note">In questa versione dimostrativa inseriremo
+      successivamente la vera griglia Murdoku.</p>`;
+  } else if (type === "Professor Layton") {
+    puzzleDescription = `
+      <div class="puzzle-icon">🧩</div>
+      <h3>Un rompicapo per una mente brillante</h3>
+      <p>Leggi attentamente la consegna, ragiona
+      e trova la soluzione. Non fermarti alla prima impressione.</p>
+      <p class="note">Qui inseriremo il testo e l'interazione
+      dell'enigma Layton selezionato.</p>`;
+  } else {
+    puzzleDescription = `
+      <div class="puzzle-icon">🧬</div>
+      <h3>Benvenuta in laboratorio</h3>
+      <p>Osserva i cromosomi, individua le coppie omologhe
+      e ricostruisci il cariotipo.</p>
+      <p class="note">Qui inseriremo il laboratorio interattivo
+      con i cromosomi da abbinare.</p>`;
+  }
+
+  let result = "";
+
+  if (solved) {
+    result = `
+      <div class="feedback correct">
+        La tua intelligenza è sexy
+        <p style="font-size:13px">Questa prova è già stata superata!</p>
+      </div>`;
+  } else if (feedback) {
+    result = `
+      <div class="feedback ${feedbackType}">
+        ${escapeHTML(feedback)}
+      </div>`;
+  }
+
+  let action = "";
+
+  if (solved && special) {
+    action = `
+      <div class="center">
+        <button class="btn" onclick="showLottery()">
+          VAI ALLA LOTTERIA
+        </button>
+      </div>`;
+  } else if (solved) {
+    action = `
+      <div class="center">
+        <button class="btn secondary" onclick="goCalendar()">
+          TORNA AL CALENDARIO
+        </button>
+      </div>`;
+  } else {
+    action = `
+      <form onsubmit="checkAnswer(event)" class="center">
+        <label for="answer" class="small-label">LA TUA RISPOSTA</label>
+        <input id="answer" class="answer-input"
+          type="text" autocomplete="off"
+          placeholder="Scrivi qui la soluzione" required>
+        <p class="note">
+          Prova dimostrativa: la risposta temporanea è
+          <strong>CALIA</strong>.
+        </p>
+        <button class="btn" type="submit">CONFERMA RISPOSTA</button>
+      </form>`;
+  }
+
+  return `
+  <div class="page content">
+    ${navBar()}
+    <div class="small-label">GIORNO ${currentDay} · DICEMBRE 2026</div>
+    <h2>${ICONS[type]} ${TITLES[type]}</h2>
+    <p class="subtitle">${escapeHTML(type)}</p>
+
+    <div class="paper">
+      <div class="small-label">LA TUA CONSEGNA</div>
+      ${puzzleDescription}
+      ${result}
+      ${action}
+    </div>
+
+    ${special ? `
+      <p class="note">
+        ★ Questo è un weekend speciale.
+        Supera l'enigma per sbloccare la lotteria!
+      </p>` : ""}
+
+    ${footerNav(currentDay)}
+  </div>`;
+}
+
+function checkAnswer(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("answer");
+  if (!input) return;
+
+  const answer = input.value.trim().toUpperCase();
+
+  if (answer === DEMO_ANSWER) {
+    if (!saved.solved.includes(currentDay)) {
+      saved.solved.push(currentDay);
+      save();
+    }
+    feedback = "La tua intelligenza è sexy";
+    feedbackType = "correct";
+  } else {
+    feedback = "non ti affaffolare, ritenta.";
+    feedbackType = "wrong";
+  }
+
+  render();
+}
+
+function showLottery() {
+  if (!isSpecial(currentDay) || !isSolved(currentDay)) return;
+  currentScreen = "lottery";
+  render();
+}
+
+function drawTicket() {
+  if (!isSpecial(currentDay) || !isSolved(currentDay)) return;
+
+  if (saved.draws[currentDay]) return;
+
+  const available = PRIZES.filter(p => !saved.usedPrizes.includes(p));
+
+  if (!available.length) return;
+
+  const chosen = available[Math.floor(Math.random() * available.length)];
+
+  saved.draws[currentDay] = chosen;
+  saved.usedPrizes.push(chosen);
+  save();
+
+  selectedPrize = chosen;
+  render();
+}
+
+function renderLottery() {
+  const previousDraw = saved.draws[currentDay];
+  const remaining = PRIZES.filter(p => !saved.usedPrizes.includes(p)).length;
+
+  let centerContent = "";
+
+  if (previousDraw) {
+    centerContent = `
+      <div class="prize">
+        <div style="font-size:35px">🎟️</div>
+        <div class="small-label">IL TUO BIGLIETTO</div>
+        <h3>${escapeHTML(previousDraw)}</h3>
+        <p>Questa è la sorpresa che hai pescato!</p>
+      </div>`;
+  } else {
+    centerContent = `
+      <p class="instructions">
+        Davanti a te ci sono cinque biglietti misteriosi.
+        Scegline uno soltanto.
+        Non potrai ripescare una sorpresa già uscita!
+      </p>
+
+      <div class="ticket-grid">
+        ${[1,2,3,4,5].map(n => `
+          <button class="ticket" onclick="drawTicket()"
+            ${remaining === 0 ? "disabled" : ""}>
+            🎟️<br>
+            <span style="font-size:11px;letter-spacing:1px">BIGLIETTO ${n}</span>
+          </button>
+        `).join("")}
+      </div>
+
+      <p class="note">
+        Sorprese ancora disponibili: ${remaining}
+      </p>`;
+  }
+
+  return `
+  <div class="page content">
+    ${navBar()}
+    <div class="small-label">GIORNO SPECIALE · ${currentDay} DICEMBRE</div>
+    <h2>La grande lotteria</h2>
+    <p class="subtitle">La fortuna aiuta le menti brillanti.</p>
+
+    <div class="paper">
+      <div class="puzzle-icon center">🎄</div>
+      ${centerContent}
+    </div>
+
+    <div class="footer-nav">
+      <button onclick="currentScreen='puzzle';render()">← Torna all'enigma</button>
+      <button onclick="goCalendar()">Torna al calendario →</button>
+    </div>
+  </div>`;
+}
+
+function render() {
+  const app = document.getElementById("app");
+
+  let content = "";
+
+  if (currentScreen === "cover") content = renderCover();
+  if (currentScreen === "intro") content = renderIntro();
+  if (currentScreen === "calendar") content = renderCalendar();
+  if (currentScreen === "puzzle") content = renderPuzzle();
+  if (currentScreen === "lottery") content = renderLottery();
+
+  app.innerHTML = decorations() + content;
+}
+
+render();
+</script>
+</body>
+</html>
